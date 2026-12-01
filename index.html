@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجاسوس والمهمة السرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #F7F6F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFECE6;
+      --text-primary: #2D3134;
+      --text-secondary: #687076;
+      --accent-teal: #2E7D77;
+      --accent-teal-hover: #256661;
+      --accent-teal-soft: #E6F2F1;
+      --accent-coral: #C96452;
+      --accent-coral-soft: #FBECE9;
+      --accent-amber: #C48A3A;
+      --accent-amber-soft: #FBF4E8;
+      --border-light: #E4E1D9;
+      --shadow-soft: 0 8px 24px rgba(45, 49, 52, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 16px 40px;
+      line-height: 1.6;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    /* Inputs & Buttons */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent-teal);
+      background: #FFFFFF;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-teal-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #E5E1D8;
+    }
+
+    .btn-coral {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      width: 100%;
+      padding: 14px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border-light);
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Player Chips */
+    .players-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .player-chip {
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .player-chip button {
+      background: none;
+      border: none;
+      color: var(--accent-coral);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .option-box {
+      background: var(--bg-main);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .option-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      padding: 7px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      border-color: var(--accent-teal);
+    }
+
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cat-btn {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--accent-teal-soft);
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Pass & Play Reveal Card */
+    .reveal-box {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-main);
+      border: 1.5px dashed var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .player-turn-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
+
+    .role-reveal-card {
+      width: 100%;
+      padding: 24px 16px;
+      border-radius: var(--radius-md);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .role-citizen {
+      background: var(--accent-teal-soft);
+      border: 1.5px solid #B8DCD9;
+      color: var(--accent-teal);
+    }
+
+    .role-spy {
+      background: var(--accent-coral-soft);
+      border: 1.5px solid #ECC2BA;
+      color: var(--accent-coral);
+    }
+
+    .secret-word {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin: 8px 0;
+      color: var(--text-primary);
+    }
+
+    /* Timer & Discussion */
+    .timer-display {
+      text-align: center;
+      padding: 20px;
+      background: var(--bg-main);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .timer-clock {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .timer-clock.warning {
+      color: var(--accent-coral);
+    }
+
+    .question-box {
+      background: var(--accent-amber-soft);
+      border: 1px solid #EEDBBF;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .question-box p {
+      font-weight: 700;
+      color: #7D551E;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    /* Voting Grid */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .vote-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-main);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .vote-card:hover {
+      border-color: var(--accent-coral);
+      background: var(--accent-coral-soft);
+    }
+
+    .vote-card.selected {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      border-color: var(--accent-coral);
+    }
+
+    /* Guess Grid */
+    .guess-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .guess-btn {
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .guess-btn:hover {
+      background: var(--accent-teal-soft);
+      border-color: var(--accent-teal);
+    }
+
+    /* Scoreboard */
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-main);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .score-points {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 49, 52, 0.35);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .helper-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🕵️</div>
+        <div class="brand-title">
+          <h1>الجاسوس والمهمة السرية</h1>
+          <span>لعبة جماعية هادئة للمتصفح</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggleBtn" title="تفعيل/كتم الصوت">🔊</button>
+        <button class="icon-btn" id="scoresModalBtn" title="لوحة النقاط">🏆</button>
+        <button class="icon-btn" id="rulesModalBtn" title="طريقة اللعب">❔</button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Setup -->
+    <section id="setupScreen" class="screen active">
+      <div class="card">
+        <div class="section-title">
+          <span>👥 اللاعبون المشاركون</span>
+          <span class="badge" id="playerCountBadge">4 لاعبين</span>
+        </div>
+
+        <div class="input-row">
+          <input type="text" id="playerNameInput" placeholder="اكتب اسم اللاعب..." maxlength="18" />
+          <button class="btn btn-secondary" id="addPlayerBtn">إضافة</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span class="helper-text">الحد الأدنى 3 لاعبين والحد الأقصى 12</span>
+          <button class="btn btn-outline" id="quickFillBtn">+ أسماء سريعة</button>
+        </div>
+
+        <div class="players-list" id="playersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">⚙️ إعدادات الجولة</div>
+        <div class="options-grid">
+          <div class="option-box">
+            <span class="option-label">عدد الجواسيس</span>
+            <div class="pill-group" id="spyCountGroup">
+              <button class="pill-btn active" data-val="1">1 جاسوس</button>
+              <button class="pill-btn" data-val="2">2 جاسوس</button>
+            </div>
+          </div>
+          <div class="option-box">
+            <span class="option-label">مدة النقاش (دقائق)</span>
+            <div class="pill-group" id="durationGroup">
+              <button class="pill-btn" data-val="180">3 د</button>
+              <button class="pill-btn active" data-val="300">5 د</button>
+              <button class="pill-btn" data-val="420">7 د</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📂 اختر تصنيف الكلمات</div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+
+      <button class="btn btn-primary" id="startGameBtn">بدء توزيع الأدوار 🚀</button>
+    </section>
+
+    <!-- Screen 2: Pass & Play Role Reveal -->
+    <section id="revealScreen" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>🔐 كشف الدور السري</span>
+          <span class="badge" id="revealProgressBadge">لاعب 1 من 4</span>
+        </div>
+
+        <div class="reveal-box">
+          <p class="helper-text">مرّر الجهاز إلى:</p>
+          <div class="player-turn-name" id="currentRevealName">أحمد</div>
+
+          <div id="hiddenStateBox" style="width: 100%; margin-top: 8px;">
+            <p class="helper-text" style="margin-bottom: 14px;">تأكد أن لا أحد ينظر إلى الشاشة غيرك</p>
+            <button class="btn btn-primary" id="showRoleBtn">👁️ اضغط لكشف دورك</button>
+          </div>
+
+          <div id="shownStateBox" style="display: none; width: 100%;">
+            <div id="roleCardContainer" class="role-reveal-card"></div>
+            <button class="btn btn-secondary" id="nextPlayerBtn" style="width: 100%; margin-top: 14px;">
+              تم الفهم، أخفِ البطاقة ✔️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Discussion & Timer -->
+    <section id="discussionScreen" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>💬 وقت الأسئلة والنقاش</span>
+          <span class="badge" id="activeCategoryBadge">الأماكن</span>
+        </div>
+
+        <div class="timer-display">
+          <div class="timer-clock" id="timerDisplay">05:00</div>
+          <p class="helper-text" id="starterPlayerText" style="margin-top: 8px;">يبدأ السؤال الأول: <strong>أحمد</strong></p>
+          <div style="display: flex; gap: 8px; justify-content: center; margin-top: 14px;">
+            <button class="btn btn-outline" id="pauseTimerBtn">⏸️ إيقاف مؤقت</button>
+            <button class="btn btn-outline" id="addMinuteBtn">+ 1 دقيقة</button>
+          </div>
+        </div>
+
+        <div class="question-box" style="margin-top: 14px;">
+          <span class="helper-text">💡 سؤال مقترح لكسر الجمود:</span>
+          <p id="suggestedQuestionText">كم مرة زرت هذا المكان أو تعاملت معه في حياتك؟</p>
+          <button class="btn btn-outline" id="newQuestionBtn" style="margin-top: 10px; background: #fff;">سؤال آخر 🔄</button>
+        </div>
+
+        <button class="btn btn-coral" id="goToVoteBtn" style="margin-top: 16px;">🗳️ الانتقال إلى التصويت</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Voting -->
+    <section id="voteScreen" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>🗳️ من هو الجاسوس برأيكم؟</span>
+          <span class="badge">تصويت جماعي</span>
+        </div>
+        <p class="helper-text" style="margin-bottom: 14px;">اتفقوا أو صوّتوا على الشخص الأكثر إثارة للشك لكشف هويته:</p>
+
+        <div class="vote-grid" id="voteGrid"></div>
+
+        <button class="btn btn-coral" id="confirmVoteBtn" style="margin-top: 16px;" disabled>تأكيد الاتهام وكشف الحقيقة 🔍</button>
+      </div>
+    </section>
+
+    <!-- Screen 5: Spy Last Chance & Results -->
+    <section id="resultScreen" class="screen">
+      <div class="card" id="spyGuessCard" style="display: none;">
+        <div class="section-title">
+          <span>🎯 الفرصة الأخيرة للجاسوس!</span>
+          <span class="badge" style="background: var(--accent-coral-soft); color: var(--accent-coral);">إنقاذ الموقف</span>
+        </div>
+        <p class="helper-text" style="margin-bottom: 12px;" id="spyGuessPrompt">
+          تم كشف الجاسوس! لكن إذا استطاع تخمين الكلمة السرية الصحيحة من القائمة التالية، سيفوز بالجولة:
+        </p>
+        <div class="guess-grid" id="spyGuessGrid"></div>
+      </div>
+
+      <div class="card" id="finalSummaryCard" style="display: none;">
+        <div style="text-align: center; padding: 10px 0 18px;">
+          <div id="resultEmoji" style="font-size: 3rem;">🎉</div>
+          <h2 id="resultHeadline" style="font-size: 1.35rem; margin: 6px 0;">فاز المواطنون!</h2>
+          <p id="resultSubtext" class="helper-text"></p>
+        </div>
+
+        <div style="background: var(--bg-main); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span class="helper-text">الكلمة السرية:</span>
+            <strong id="revealFinalWord" style="color: var(--accent-teal);"></strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span class="helper-text">الجاسوس الحقيقي:</span>
+            <strong id="revealFinalSpies" style="color: var(--accent-coral);"></strong>
+          </div>
+        </div>
+
+        <div class="section-title">🏆 النقاط التراكمية</div>
+        <div id="roundScoreboard"></div>
+
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button class="btn btn-primary" id="playAgainBtn">جولة جديدة 🔄</button>
+          <button class="btn btn-secondary" id="backToSetupBtn">الإعدادات ⚙️</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal-content">
+      <div class="section-title">
+        <span>📖 طريقة اللعب</span>
+        <button class="icon-btn" onclick="closeModal('rulesModal')">✕</button>
+      </div>
+      <ul style="padding-right: 18px; color: var(--text-secondary); font-size: 0.92rem; display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+        <li>يُمرّر الهاتف على كل لاعب ليعرف دوره سراً.</li>
+        <li>جميع اللاعبين يرون نفس <strong>الكلمة السرية</strong> باستثناء <strong>الجاسوس</strong>.</li>
+        <li>يسأل اللاعبون بعضهم أ
